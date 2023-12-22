@@ -18,6 +18,7 @@
 - image_reader: Add `ImageFormat::RAW14`, and `Image::transform()` and `ImageReader::set_default_*()` from API level 37.
 - native_window: Add `NativeWindow::set_producer_throttling_enabled()` and `producer_throttling_enabled()` from API level 37.
 - performance_hint: Add `SessionCreationConfig`, `PerformanceHintSession::from_java()`, native window association, feature support queries and workload notifications from API level 36, and deprecate `PerformanceHintManager::preferred_update_rate()`.
+- Add `ASurfaceControl` and `ASurfaceTransaction` bindings. (#499)
 
 # 0.9.0 (2024-04-26)
 
