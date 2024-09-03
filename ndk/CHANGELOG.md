@@ -6,6 +6,9 @@
 - Drop `thiserror` dependency in favour of hand-written `Display` and `Error` implementations.
 - Use `libc` for `CLOCK_*` and `SEEK_*` constants, which are no longer exported by `ndk-sys`.
 - audio: Fix `AudioStream::read()`, `write()` and `set_buffer_size_in_frames()` returning `Err` on success (regressed in 0.8.0).
+- event: Add `InputEvent::to_java()` from API level 35, and new `Keycode`s.
+- hardware_buffer_format: Add `YCbCr_P210`, `R16_UINT`, `R16G16_UINT` and `R10G10B10A10_UNORM` formats.
+- native_window: Add `FrameRateCompatibility::AtLeast`.
 
 # 0.9.0 (2024-04-26)
 

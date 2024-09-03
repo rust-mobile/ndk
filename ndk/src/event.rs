@@ -176,6 +176,19 @@ impl InputEvent {
         }
     }
 
+    /// Creates a Java [`android.view.InputEvent`] object that is a copy of this native
+    /// [`InputEvent`].
+    ///
+    /// # Safety
+    /// By calling this function, you assert that `env` is a valid pointer to a [`JNIEnv`].
+    ///
+    /// [`android.view.InputEvent`]: https://developer.android.com/reference/android/view/InputEvent
+    #[cfg(feature = "api-level-35")]
+    #[doc(alias = "AInputEvent_toJava")]
+    pub unsafe fn to_java(&self, env: *mut JNIEnv) -> jobject {
+        ffi::AInputEvent_toJava(env, self.ptr().as_ptr())
+    }
+
     /// Get the source of the event.
     ///
     /// See [the NDK
@@ -1992,6 +2005,102 @@ pub enum Keycode {
     ThumbsDown = ffi::AKEYCODE_THUMBS_DOWN as i32,
     #[doc(alias = "AKEYCODE_PROFILE_SWITCH")]
     ProfileSwitch = ffi::AKEYCODE_PROFILE_SWITCH as i32,
+    /// Video Application key #1.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_1")]
+    VideoApp1 = ffi::AKEYCODE_VIDEO_APP_1 as i32,
+    /// Video Application key #2.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_2")]
+    VideoApp2 = ffi::AKEYCODE_VIDEO_APP_2 as i32,
+    /// Video Application key #3.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_3")]
+    VideoApp3 = ffi::AKEYCODE_VIDEO_APP_3 as i32,
+    /// Video Application key #4.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_4")]
+    VideoApp4 = ffi::AKEYCODE_VIDEO_APP_4 as i32,
+    /// Video Application key #5.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_5")]
+    VideoApp5 = ffi::AKEYCODE_VIDEO_APP_5 as i32,
+    /// Video Application key #6.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_6")]
+    VideoApp6 = ffi::AKEYCODE_VIDEO_APP_6 as i32,
+    /// Video Application key #7.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_7")]
+    VideoApp7 = ffi::AKEYCODE_VIDEO_APP_7 as i32,
+    /// Video Application key #8.
+    #[doc(alias = "AKEYCODE_VIDEO_APP_8")]
+    VideoApp8 = ffi::AKEYCODE_VIDEO_APP_8 as i32,
+    /// Featured Application key #1.
+    #[doc(alias = "AKEYCODE_FEATURED_APP_1")]
+    FeaturedApp1 = ffi::AKEYCODE_FEATURED_APP_1 as i32,
+    /// Featured Application key #2.
+    #[doc(alias = "AKEYCODE_FEATURED_APP_2")]
+    FeaturedApp2 = ffi::AKEYCODE_FEATURED_APP_2 as i32,
+    /// Featured Application key #3.
+    #[doc(alias = "AKEYCODE_FEATURED_APP_3")]
+    FeaturedApp3 = ffi::AKEYCODE_FEATURED_APP_3 as i32,
+    /// Featured Application key #4.
+    #[doc(alias = "AKEYCODE_FEATURED_APP_4")]
+    FeaturedApp4 = ffi::AKEYCODE_FEATURED_APP_4 as i32,
+    /// Demo Application key #1.
+    #[doc(alias = "AKEYCODE_DEMO_APP_1")]
+    DemoApp1 = ffi::AKEYCODE_DEMO_APP_1 as i32,
+    /// Demo Application key #2.
+    #[doc(alias = "AKEYCODE_DEMO_APP_2")]
+    DemoApp2 = ffi::AKEYCODE_DEMO_APP_2 as i32,
+    /// Demo Application key #3.
+    #[doc(alias = "AKEYCODE_DEMO_APP_3")]
+    DemoApp3 = ffi::AKEYCODE_DEMO_APP_3 as i32,
+    /// Demo Application key #4.
+    #[doc(alias = "AKEYCODE_DEMO_APP_4")]
+    DemoApp4 = ffi::AKEYCODE_DEMO_APP_4 as i32,
+    /// Keyboard backlight Down key.
+    /// Adjusts the keyboard backlight brightness down.
+    #[doc(alias = "AKEYCODE_KEYBOARD_BACKLIGHT_DOWN")]
+    KeyboardBacklightDown = ffi::AKEYCODE_KEYBOARD_BACKLIGHT_DOWN as i32,
+    /// Keyboard backlight Up key.
+    /// Adjusts the keyboard backlight brightness up.
+    #[doc(alias = "AKEYCODE_KEYBOARD_BACKLIGHT_UP")]
+    KeyboardBacklightUp = ffi::AKEYCODE_KEYBOARD_BACKLIGHT_UP as i32,
+    /// Keyboard backlight Toggle key.
+    /// Toggles the keyboard backlight on/off.
+    #[doc(alias = "AKEYCODE_KEYBOARD_BACKLIGHT_TOGGLE")]
+    KeyboardBacklightToggle = ffi::AKEYCODE_KEYBOARD_BACKLIGHT_TOGGLE as i32,
+    /// The primary button on the barrel of a stylus.
+    /// This is usually the button closest to the tip of the stylus.
+    #[doc(alias = "AKEYCODE_STYLUS_BUTTON_PRIMARY")]
+    StylusButtonPrimary = ffi::AKEYCODE_STYLUS_BUTTON_PRIMARY as i32,
+    /// The secondary button on the barrel of a stylus.
+    /// This is usually the second button from the tip of the stylus.
+    #[doc(alias = "AKEYCODE_STYLUS_BUTTON_SECONDARY")]
+    StylusButtonSecondary = ffi::AKEYCODE_STYLUS_BUTTON_SECONDARY as i32,
+    /// The tertiary button on the barrel of a stylus.
+    /// This is usually the third button from the tip of the stylus.
+    #[doc(alias = "AKEYCODE_STYLUS_BUTTON_TERTIARY")]
+    StylusButtonTertiary = ffi::AKEYCODE_STYLUS_BUTTON_TERTIARY as i32,
+    /// A button on the tail end of a stylus.
+    #[doc(alias = "AKEYCODE_STYLUS_BUTTON_TAIL")]
+    StylusButtonTail = ffi::AKEYCODE_STYLUS_BUTTON_TAIL as i32,
+    /// Key to open recent apps (a.k.a. Overview)
+    #[doc(alias = "AKEYCODE_RECENT_APPS")]
+    RecentApps = ffi::AKEYCODE_RECENT_APPS as i32,
+    /// User customizable key #1.
+    #[doc(alias = "AKEYCODE_MACRO_1")]
+    Macro1 = ffi::AKEYCODE_MACRO_1 as i32,
+    /// User customizable key #2.
+    #[doc(alias = "AKEYCODE_MACRO_2")]
+    Macro2 = ffi::AKEYCODE_MACRO_2 as i32,
+    /// User customizable key #3.
+    #[doc(alias = "AKEYCODE_MACRO_3")]
+    Macro3 = ffi::AKEYCODE_MACRO_3 as i32,
+    /// User customizable key #4.
+    #[doc(alias = "AKEYCODE_MACRO_4")]
+    Macro4 = ffi::AKEYCODE_MACRO_4 as i32,
+    /// Open Emoji picker
+    #[doc(alias = "AKEYCODE_EMOJI_PICKER")]
+    EmojiPicker = ffi::AKEYCODE_EMOJI_PICKER as i32,
+    /// Take Screenshot
+    #[doc(alias = "AKEYCODE_SCREENSHOT")]
+    Screenshot = ffi::AKEYCODE_SCREENSHOT as i32,
 
     #[doc(hidden)]
     #[num_enum(catch_all)]
