@@ -9,6 +9,15 @@
 - event: Add `InputEvent::to_java()` from API level 35, and new `Keycode`s.
 - hardware_buffer_format: Add `YCbCr_P210`, `R16_UINT`, `R16G16_UINT` and `R10G10B10A10_UNORM` formats.
 - native_window: Add `FrameRateCompatibility::AtLeast`.
+- Add `api-level-36` and `api-level-37` features.
+- audio: Add new `AudioFormat`s, and APIs for offloaded playback, MMAP policies, device ids and playback parameters from API level 36 and 37.
+- audio: Add presentation end callback from API level 36, and partial data and routing changed callbacks from API level 37.
+- data_space: Add `DataSpace::DisplayBt2020`.
+- event: Add `Keycode`s up to `Keycode::ContextualInsert`.
+- hardware_buffer: Add `HardwareBufferUsage::FRONT_BUFFER`, and 12-bit, 14-bit and `B10G10R10*` formats.
+- image_reader: Add `ImageFormat::RAW14`, and `Image::transform()` and `ImageReader::set_default_*()` from API level 37.
+- native_window: Add `NativeWindow::set_producer_throttling_enabled()` and `producer_throttling_enabled()` from API level 37.
+- performance_hint: Add `SessionCreationConfig`, `PerformanceHintSession::from_java()`, native window association, feature support queries and workload notifications from API level 36, and deprecate `PerformanceHintManager::preferred_update_rate()`.
 
 # 0.9.0 (2024-04-26)
 
