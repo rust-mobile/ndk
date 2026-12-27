@@ -29,7 +29,11 @@ pub struct MediaCodec {
 }
 
 impl MediaCodec {
-    fn as_ptr(&self) -> *mut ffi::AMediaCodec {
+    /// Returns the underlying codec pointer for use with NDK functions.
+    ///
+    /// The codec retains ownership. Do not delete the codec through this pointer
+    /// or use the pointer after the `MediaCodec` is dropped.
+    pub fn as_ptr(&self) -> *mut ffi::AMediaCodec {
         self.inner.as_ptr()
     }
 
