@@ -1,7 +1,8 @@
 # Unreleased
 
-- Regenerate bindings with `bindgen 0.71.1`. (#487)
+- Generate against NDK release `r30` (`30.0.16248370`) with `bindgen 0.73.2`. (#487)
 - **Breaking:** Only generate bindings for Android-specific headers in the NDK, no longer re-declaring `libc` items.
+- Add `crash_detail`, `input_transfer_token`, `surface_control`, `thermal`, `NdkMediaCodecInfo` and `NdkMediaCodecStore` bindings.
 
 # 0.6.0 (2024-04-26)
 

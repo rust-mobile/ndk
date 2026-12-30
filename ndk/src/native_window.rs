@@ -165,6 +165,18 @@ impl NativeWindow {
         }
     }
 
+    /// Get the default dataspace of the buffers in this [`NativeWindow`] as set by the consumer.
+    #[cfg(all(feature = "nativewindow", feature = "api-level-34"))]
+    #[doc(alias = "ANativeWindow_getBuffersDefaultDataSpace")]
+    pub fn buffers_default_data_space(&self) -> io::Result<DataSpace> {
+        let status = unsafe { ffi::ANativeWindow_getBuffersDefaultDataSpace(self.ptr.as_ptr()) };
+        if status >= 0 {
+            Ok(status.into())
+        } else {
+            Err(status_to_io_result(status).unwrap_err())
+        }
+    }
+
     /// Sets the intended frame rate for this window.
     ///
     /// Same as [`set_frame_rate_with_change_strategy(window, frame_rate, compatibility, ChangeFrameRateStrategy::OnlyIfSeamless)`][`NativeWindow::set_frame_rate_with_change_strategy()`].
@@ -192,7 +204,7 @@ impl NativeWindow {
     /// may choose a display refresh rate to better match this window's frame rate. Usage of this
     /// API won't introduce frame rate throttling, or affect other aspects of the application's
     /// frame production pipeline. However, because the system may change the display refresh rate,
-    /// calls to this function may result in changes to Choreographer callback timings, and changes
+    /// calls to this function may result in changes to `Choreographer` callback timings, and changes
     /// to the time interval at which the system releases buffers back to the application.
     ///
     /// Note that this only has an effect for windows presented on the display. If this
@@ -243,6 +255,33 @@ impl NativeWindow {
     #[cfg(all(feature = "nativewindow", feature = "api-level-30"))]
     pub fn try_allocate_buffers(&self) {
         unsafe { ffi::ANativeWindow_tryAllocateBuffers(self.ptr.as_ptr()) }
+    }
+
+    /// Sets whether the producer is throttled when queueing a buffer.
+    ///
+    /// When throttling is enabled (the default), `eglSwapBuffers()` or `vkQueuePresentKHR()`
+    /// stall the CPU until the GPU is done processing the previous frame. It is recommended to
+    /// disable throttling and perform proper synchronization in Vulkan instead.
+    ///
+    /// This has no effect in asynchronous mode, where throttling is always enabled.
+    #[cfg(all(feature = "nativewindow", feature = "api-level-37"))]
+    #[doc(alias = "ANativeWindow_setProducerThrottlingEnabled")]
+    pub fn set_producer_throttling_enabled(&self, enabled: bool) -> io::Result<()> {
+        let status =
+            unsafe { ffi::ANativeWindow_setProducerThrottlingEnabled(self.ptr.as_ptr(), enabled) };
+        status_to_io_result(status)
+    }
+
+    /// Returns whether the producer is throttled when queueing a buffer, see
+    /// [`NativeWindow::set_producer_throttling_enabled()`].
+    #[cfg(all(feature = "nativewindow", feature = "api-level-37"))]
+    #[doc(alias = "ANativeWindow_isProducerThrottlingEnabled")]
+    pub fn producer_throttling_enabled(&self) -> io::Result<bool> {
+        let mut enabled = false;
+        let status = unsafe {
+            ffi::ANativeWindow_isProducerThrottlingEnabled(self.ptr.as_ptr(), &mut enabled)
+        };
+        status_to_io_result(status).map(|()| enabled)
     }
 
     /// Return the [`NativeWindow`] associated with a JNI [`android.view.Surface`] pointer.
@@ -378,7 +417,7 @@ impl Drop for NativeWindowBufferLockGuard<'_> {
     }
 }
 
-#[cfg(all(feature = "nativewindow", feature = "api-level-26"))]
+#[cfg(feature = "api-level-26")]
 bitflags::bitflags! {
     /// Transforms that can be applied to buffers as they are displayed to a window.
     ///
@@ -414,7 +453,7 @@ bitflags::bitflags! {
     doc = " and [`NativeWindow::set_frame_rate_with_change_strategy()`]"
 )]
 /// .
-#[cfg(all(feature = "nativewindow", feature = "api-level-30"))]
+#[cfg(feature = "api-level-30")]
 #[repr(i8)]
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
 #[doc(alias = "ANativeWindow_FrameRateCompatibility")]
@@ -438,10 +477,15 @@ pub enum FrameRateCompatibility {
     /// content.
     #[doc(alias = "ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE")]
     FixedSource = ffi::ANativeWindow_FrameRateCompatibility::ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE.0 as i8,
+    /// The window requests a frame rate that is greater than or equal to the specified frame rate.
+    /// This value should be used for UIs, animations, scrolling, and anything that is not a game
+    /// or video.
+    #[doc(alias = "ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_AT_LEAST")]
+    AtLeast = ffi::ANativeWindow_FrameRateCompatibility::ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_AT_LEAST.0 as i8,
 }
 
 /// Change frame rate strategy value for [`NativeWindow::set_frame_rate_with_change_strategy()`].
-#[cfg(all(feature = "nativewindow", feature = "api-level-31"))]
+#[cfg(feature = "api-level-31")]
 #[repr(i8)]
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
 #[doc(alias = "ANativeWindow_ChangeFrameRateStrategy")]
