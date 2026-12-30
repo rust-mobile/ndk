@@ -2,25 +2,34 @@ name: Publish
 
 on:
   push:
-    branches: [master]
-    paths: "**/Cargo.toml"
+    tags:
+      # Also matches `ndk-sys-*`
+      - "ndk-*"
+
+# Tags for multiple crates on the same commit are published by a single run
+concurrency:
+  group: publish-${{ github.sha }}
+  cancel-in-progress: true
 
 jobs:
   Publish:
     if: github.repository_owner == 'rust-mobile'
     runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 1 # ensure crate order
-      fail-fast: false
-      matrix:
-        crate:
-          - { name: "ndk-sys", target: "armv7-linux-androideabi" }
-          - { name: "ndk", target: "armv7-linux-androideabi" }
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetch all tags
       - uses: dtolnay/rust-toolchain@stable
         with:
-          target: ${{ matrix.crate.target }}
-      - name: Publish ${{ matrix.crate.name }}
-        continue-on-error: true
-        run: cargo publish --manifest-path ${{ matrix.crate.name }}/Cargo.toml --target ${{ matrix.crate.target }} --token ${{ secrets.cratesio_token }}
+          target: armv7-linux-androideabi
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      # Cargo publishes these in dependency order
+      - name: Publish all crates that are tagged on this commit
+        run: cargo publish --target armv7-linux-androideabi $(git tag --points-at HEAD | sed -E 's/^(.*)-[0-9].*$/-p \1/')
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
